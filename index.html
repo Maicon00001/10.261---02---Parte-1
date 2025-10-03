@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Lei nº 10.261/68</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .justification-card {
+            background-color: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+        }
+        .correct-answer {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+        }
+        .wrong-answer {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+        }
+        .option-button {
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .option-button:hover {
+            background-color: #f3f4f6;
+        }
+        .option-button.selected {
+            background-color: #dbeafe;
+            border-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div id="quiz-container" class="bg-white w-full max-w-3xl rounded-xl shadow-lg p-6 md:p-8">
+        <div id="quiz-header" class="mb-6 text-center">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Quiz - Lei nº 10.261/68</h1>
+            <p id="progress-text" class="text-gray-600 mt-2">Pergunta 1 de 50</p>
+        </div>
+
+        <div id="question-area">
+            <h2 id="question" class="text-lg md:text-xl font-semibold text-gray-700 mb-6"></h2>
+            <div id="options-container" class="space-y-3">
+                <!-- As opções serão inseridas aqui via JS -->
+            </div>
+        </div>
+
+        <div id="justification-area" class="hidden mt-6">
+            <div id="justification-card" class="justification-card p-4 rounded-lg">
+                <h3 class="text-lg font-bold text-blue-800 mb-2">Justificativa</h3>
+                <p id="justification-result" class="font-semibold mb-2"></p>
+                <div class="space-y-2 text-sm text-gray-700">
+                    <p><strong>Página do Arquivo:</strong> <span id="justification-page"></span></p>
+                    <p><strong>Artigo Citado:</strong> <span id="justification-article"></span></p>
+                    <p><strong>Texto do Artigo:</strong></p>
+                    <blockquote id="justification-text" class="border-l-2 border-gray-300 pl-3 italic"></blockquote>
+                </div>
+            </div>
+        </div>
+
+        <div id="navigation-buttons" class="flex justify-between items-center mt-8 pt-4 border-t">
+            <button id="prev-btn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed">
+                Anterior
+            </button>
+            <button id="submit-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition">
+                Verificar
+            </button>
+            <button id="next-btn" class="hidden bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed">
+                Próxima
+            </button>
+        </div>
+        
+        <div id="result-area" class="hidden text-center mt-8">
+             <h2 class="text-2xl font-bold text-gray-800 mb-4">Quiz Finalizado!</h2>
+             <p class="text-lg text-gray-700">Você acertou <span id="score" class="font-bold"></span> de 50 perguntas.</p>
+             <button id="restart-btn" class="mt-6 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition">
+                Recomeçar Quiz
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            // Pergunta 1
+            {
+                question: "Cláudio, servidor público, ocupa um cargo de \"Analista Judiciário\" no quadro de pessoal do Tribunal de Justiça. Existem diversos outros cargos com a mesma denominação. Esse conjunto de cargos idênticos, por sua vez, integra um agrupamento maior de classes escalonadas segundo o nível de complexidade, denominado \"Carreira de Analista\". Finalmente, essa e outras carreiras, juntamente com cargos isolados, compõem a estrutura total de pessoal do órgão. De acordo com a Lei nº 10.261/68, o conjunto de cargos de \"Analista Judiciário\" e a estrutura total de pessoal do órgão são, respectivamente, denominados:",
+                options: ["Carreira e Padrão.", "Classe e Quadro.", "Padrão e Carreira.", "Cargo Isolado e Classe.", "Quadro e Carreira.", "Classe e Cargo Isolado."],
+                answer: "B",
+                justification: {
+                    page: "3.1",
+                    article: "Art. 7º e Art. 9º",
+                    text: "Art. 7º - CLASSE é o conjunto de CARGOS da mesma denominação. Art. 9º - QUADRO é o conjunto de CARREIRAS e de CARGOS isolados."
+                }
+            },
+            // Pergunta 2
+            {
+                question: "Em 15 de janeiro de 2024, a Secretaria de Educação do Estado de São Paulo constatou a inexistência de candidatos habilitados em um concurso recém-encerrado para o cargo de Professor de Física. Diante da necessidade urgente de preenchimento das vagas para o início do ano letivo, a administração decidiu contratar profissionais temporariamente. Conforme a Lei nº 10.261/68, a solução legal para esta situação e o prazo máximo de vigência dos contratos são:",
+                options: ["Ocupar os cargos no regime da legislação trabalhista, por até 1 ano, prorrogável por igual período.", "Realizar um processo seletivo simplificado para contratação temporária, com prazo máximo de 12 meses, improrrogável.", "Ocupar os cargos no regime da legislação trabalhista, por um prazo máximo de 2 anos, sendo vedada a recondução.", "Nomear, em caráter excepcional, os candidatos que obtiveram as maiores notas no concurso anterior, mesmo que reprovados, por um prazo de 6 meses.", "Deixar os cargos vagos até a realização de um novo concurso, pois a lei não prevê ocupação temporária para cargos de carreira.", "Ocupar os cargos no regime da legislação trabalhista, por até 2 anos, permitida uma única recondução por igual período."],
+                answer: "C",
+                justification: {
+                    page: "5.1",
+                    article: "Art. 12",
+                    text: "Não havendo candidato habilitado em concurso, os cargos vagos, isolados ou de carreira, só poderão ser ocupados no regime da legislação trabalhista, até o prazo MÁXIMO de 2 ANOS, considerando-se findo o contrato após esse período, VEDADA a RECONDUÇÃO."
+                }
+            },
+            // Pergunta 3
+            {
+                question: "Roberto, tesoureiro em uma repartição estadual, precisou se ausentar por 30 dias para uma cirurgia. Para não interromper o serviço, ele indicou por escrito ao seu chefe, Sr. Matias, o servidor Júlio para substituí-lo. Sr. Matias expediu o ato de designação. Durante a substituição, Júlio cometeu um erro que resultou em um desfalque de valores. À luz da Lei nº 10.261/68, a responsabilidade pela gestão de Júlio e pelo prejuízo causado recai sobre:",
+                options: ["O Sr. Matias, pois foi ele quem expediu o ato de designação do substituto.", "O Estado, que assume a responsabilidade objetiva pelos atos de seus agentes.", "Júlio, exclusivamente, que responderá civil, penal e administrativamente pelo desfalque.", "A fiança de Roberto, que responde pela gestão do substituto por ele indicado.", "Uma nova fiança que deveria ter sido prestada por Júlio antes de assumir a função.", "Roberto e Sr. Matias, de forma solidária, pois um indicou e o outro designou."],
+                answer: "D",
+                justification: {
+                    page: "8.1",
+                    article: "Art. 25",
+                    text: "Exclusivamente para atender à necessidade de serviço, os tesoureiros, caixas e outros funcionários que tenham valores sob sua guarda, em caso de impedimento, serão substituídos por funcionários de sua confiança, que indicarem, respondendo a sua fiança pela gestão do substituto."
+                }
+            },
+            // Pergunta 4
+            {
+                question: "Joaquim foi demitido em 10 de março de 2020. Em 05 de maio de 2024, uma decisão judicial transitada em julgado anulou o ato de demissão, determinando sua reintegração. O cargo que Joaquim ocupava foi, nesse ínterim, extinto por uma lei de reorganização administrativa. Conforme a Lei nº 10.261/68, a situação de Joaquim será:",
+                options: ["Ele será reintegrado em cargo equivalente, respeitada sua habilitação profissional, ou, não sendo possível, ficará em disponibilidade no cargo que exercia.", "A reintegração é inviável, devendo o Estado convertê-la em indenização por perdas e danos.", "O cargo original deverá ser recriado por nova lei para que a decisão judicial seja cumprida.", "Ele será aproveitado em outro cargo de padrão inferior, com direito à diferença remuneratória.", "Ele será colocado em disponibilidade com proventos proporcionais, sem direito ao ressarcimento dos prejuízos do afastamento.", "Ele será reintegrado no cargo que vier a ser criado no próximo concurso público para sua área de atuação."],
+                answer: "A",
+                justification: {
+                    page: "9.1",
+                    article: "Art. 31, § 2º",
+                    text: "Se o cargo houver sido extinto, a reintegração se fará em cargo equivalente, respeitada a habilitação profissional, ou, não sendo possível, ficará o reintegrado em disponibilidade no cargo que exercia."
+                }
+            },
+            // Pergunta 5
+            {
+                question: "Após a anulação de sua demissão por decisão judicial transitada em julgado em 1º de junho de 2024, um servidor público aguarda o ato administrativo que formalizará seu retorno. De acordo com a Lei nº 10.261/68, qual é a data limite para que o decreto de reintegração seja expedido?",
+                options: ["16 de junho de 2024.", "01 de julho de 2024.", "15 de julho de 2024.", "30 de julho de 2024.", "30 de agosto de 2024.", "01 de setembro de 2024."],
+                answer: "B",
+                justification: {
+                    page: "9.1",
+                    article: "Art. 32",
+                    text: "Transitada em julgado a sentença, será expedido o decreto de reintegração no prazo MÁXIMO de 30 DIAS."
+                }
+            },
+            // Pergunta 6
+            {
+                question: "Beatriz, funcionária pública aposentada voluntariamente aos 56 anos, decide, aos 57 anos, solicitar seu retorno ao serviço público. Ela protocola um pedido de reversão em 10 de abril de 2024. A administração constata que há um cargo vago de mesma denominação, mas que, segundo o plano de carreira, deve ser provido por meio de promoção por antiguidade. Nos termos da Lei nº 10.261/68, a reversão de Beatriz:",
+                options: ["Poderá ser deferida, pois o critério de provimento do cargo vago não impede a reversão a pedido.", "Não poderá ser deferida, pois a reversão a pedido depende que o cargo vago deva ser provido mediante promoção por merecimento.", "Poderá ser deferida, desde que Beatriz aceite um cargo de padrão inferior.", "Não poderá ser deferida, pois ela já conta com mais de 55 anos de idade.", "Poderá ser deferida, mas Beatriz deverá se submeter a um novo concurso público simplificado.", "Não poderá ser deferida, pois a reversão só é permitida para aposentados por invalidez."],
+                answer: "B",
+                justification: {
+                    page: "11.1",
+                    article: "Art. 36, § 2º",
+                    text: "A reversão a pedido, que será feita a critério da ADMINISTRAÇÃO, DEPENDERÁ também da existência de cargo vago, que deva ser provido mediante promoção por merecimento."
+                }
+            },
+            // Pergunta 7
+            {
+                question: "Antônio, aposentado por invalidez aos 57 anos, teve sua condição reavaliada por junta médica oficial, que, em 02 de maio de 2024, concluiu pela insubsistência dos motivos da aposentadoria. Na data da reavaliação, Antônio contava com 59 anos de idade. A administração pública pretende que ele retorne ao serviço. De acordo com a Lei nº 10.261/68, a reversão de Antônio:",
+                options: ["Não poderá ocorrer, pois a lei veda a reversão para maiores de 58 anos em qualquer hipótese.", "Poderá ocorrer, pois no caso de reversão ex-officio, o limite de 58 anos de idade não se aplica.", "Dependerá da aceitação de Antônio, pois a reversão após os 58 anos é facultativa para o servidor.", "Poderá ocorrer, mas apenas em cargo de padrão inferior, compatível com sua idade atual.", "Não poderá ocorrer, devendo a administração cassar a aposentadoria e exonerá-lo do serviço público.", "Só poderá ocorrer se uma nova inspeção médica, realizada após 90 dias, confirmar o primeiro laudo."],
+                answer: "B",
+                justification: {
+                    page: "10.1",
+                    article: "Art. 35, § 2º e § 3º",
+                    text: "§ 2º - NÃO PODERÁ reverter à atividade o aposentado que contar MAIS de 58 ANOS de idade. § 3º - No caso de reversão ex-officio, SERÁ PERMITIDO o reingresso além do limite previsto no parágrafo anterior."
+                }
+            },
+            // Pergunta 8
+            {
+                question: "Um funcionário em disponibilidade é convocado para aproveitamento em um cargo compatível. Após a inspeção médica, que o considerou apto, ele é nomeado, mas decide não tomar posse nem entrar em exercício dentro do prazo legal. A consequência jurídica para este funcionário, conforme a Lei nº 10.261/68, será:",
+                options: ["A anulação do ato de aproveitamento, sendo ele mantido em disponibilidade.", "A exoneração do cargo para o qual foi aproveitado, mantendo-se a disponibilidade.", "A instauração de processo administrativo por abandono de cargo.", "A aposentadoria compulsória no cargo em que estava em disponibilidade.", "O ato de aproveitamento será tornado sem efeito e sua disponibilidade será cassada.", "A suspensão de seus proventos de disponibilidade por 90 dias, com nova convocação futura."],
+                answer: "E",
+                justification: {
+                    page: "11.1",
+                    article: "Art. 38, § 5º",
+                    text: "Será tornado SEM EFEITO o aproveitamento e CASSADA a disponibilidade do funcionário que, aproveitado, não tomar posse e não entrar em exercício dentro do prazo legal."
+                }
+            },
+            // Pergunta 9
+            {
+                question: "Marta, funcionária pública, foi demitida em 15 de julho de 2019. Em 20 de agosto de 2024, ela solicita sua readmissão. A administração, ao reexaminar o processo, constata que a demissão original foi aplicada \"a bem do serviço público\" e que não há inconveniente para o serviço em seu retorno. Segundo a Lei nº 10.261/68, a readmissão de Marta:",
+                options: ["Não poderá ser decretada, pois a demissão a bem do serviço público impede permanentemente o reingresso.", "Poderá ser decretada, pois já decorreram 5 anos do ato demissório.", "Não poderá ser decretada, pois o prazo de impedimento para demissão a bem do serviço público é de 10 anos.", "Poderá ser decretada, mas Marta perderá o direito à contagem de tempo de serviço anterior para todos os fins.", "Não poderá ser decretada antes de 15 de julho de 2025, pois o prazo de impedimento é de 6 anos.", "Poderá ser decretada a qualquer tempo, a critério da administração, independentemente do motivo da demissão."],
+                answer: "B",
+                justification: {
+                    page: "12.1",
+                    article: "Art. 39, § 2º",
+                    text: "Observado o disposto no parágrafo anterior, se a demissão tiver sido A BEM DO SERVIÇO PÚBLICO, a readmissão NÃO PODERÁ ser decretada antes de decorridos 5 ANOS do ato demissório."
+                }
+            },
+            // Pergunta 10
+            {
+                question: "Laura foi nomeada para um cargo efetivo em ato publicado no Diário Oficial em 10 de junho de 2024. No entanto, ela estava em gozo de licença para tratamento de saúde, com término previsto para 15 de julho de 2024. De acordo com a Lei nº 10.261/68, o prazo para a posse de Laura começará a ser contado a partir de:",
+                options: ["10 de junho de 2024.", "11 de junho de 2024.", "10 de julho de 2024.", "16 de julho de 2024.", "Da data em que ela se apresentar para a posse, independentemente do término da licença.", "30 dias após a publicação, independentemente da licença, tornando-se o ato sem efeito."],
+                answer: "D",
+                justification: {
+                    page: "17.1",
+                    article: "Art. 52, § 2º",
+                    text: "O prazo inicial para a posse do funcionário em férias ou licença, será contado da data em que voltar ao serviço."
+                }
+            },
+            // Pergunta 11
+            {
+                question: "Carlos foi nomeado para um cargo público em 01 de março de 2024. Ele tomou posse em 20 de março de 2024, mas não entrou em exercício imediatamente. Ele solicitou e obteve a prorrogação máxima do prazo para o início do exercício. Caso Carlos não inicie o exercício até o final do prazo prorrogado, a consequência jurídica será sua:",
+                options: ["Demissão, após processo administrativo.", "Exoneração.", "Readmissão condicionada.", "O ato de provimento será tornado sem efeito.", "A posse será anulada.", "Suspensão por 90 dias."],
+                answer: "B",
+                justification: {
+                    page: "19.1",
+                    article: "Art. 60, § 4º",
+                    text: "O funcionário que não entrar em exercício dentro do prazo SERÁ EXONERADO."
+                }
+            },
+            // Pergunta 12
+            {
+                question: "Um funcionário público estadual foi removido ex-officio para uma nova sede de exercício em outra cidade. O ato de remoção foi publicado em 03 de junho de 2024, e seu desligamento da repartição de origem ocorreu no mesmo dia. Conforme a Lei nº 10.261/68, qual é o prazo máximo que ele tem para se apresentar na nova repartição, considerando o período de trânsito?",
+                options: ["3 dias.", "5 dias.", "8 dias.", "10 dias.", "15 dias.", "30 dias."],
+                answer: "C",
+                justification: {
+                    page: "20.1",
+                    article: "Art. 61",
+                    text: "Em caso de mudança de sede, será concedido um período de trânsito, ATÉ 8 DIAS, a contar do desligamento do funcionário."
+                }
+            },
+            // Pergunta 13
+            {
+                question: "Júlia, servidora pública estadual, foi convidada para uma missão de cooperação técnica em um organismo internacional do qual o Brasil é membro. Para se afastar, ela obteve autorização expressa do Governador. Sobre sua situação funcional e remuneratória durante este afastamento, a Lei nº 10.261/68 estabelece que será:",
+                options: ["Com prejuízo dos vencimentos e demais vantagens do cargo.", "Sem prejuízo dos vencimentos, mas com prejuízo das demais vantagens.", "A critério do Governador, podendo ser com ou sem prejuízo dos vencimentos.", "Sem prejuízo dos vencimentos, desde que o organismo internacional reembolse integralmente o Estado.", "Com 50% dos vencimentos, a título de ajuda de custo internacional.", "Sem prejuízo de vencimentos e vantagens, por ser considerada missão de interesse público."],
+                answer: "A",
+                justification: {
+                    page: "21.1",
+                    article: "Art. 68-A",
+                    text: "O funcionário poderá afastar-se do Estado para atuar em organismo internacional de que o Brasil participe ou com o qual coopere, MEDIANTE AUTORIZAÇÃO expressa do GOVERNADOR, COM PREJUÍZO dos vencimentos e demais vantagens do cargo."
+                }
+            },
+            // Pergunta 14
+            {
+                question: "Ricardo, funcionário público, foi preso preventivamente em 10 de janeiro de 2024. Após o processo judicial, ele foi absolvido por negativa de autoria em sentença transitada em julgado em 15 de maio de 2024. Durante o período em que esteve afastado do cargo devido à prisão, sua situação remuneratória, de acordo com a Lei nº 10.261/68, foi de:",
+                options: ["Recebimento integral, pois a prisão preventiva não constitui culpa.", "Recebimento de 2/3 da remuneração, até a decisão final.", "Prejuízo da remuneração.", "Recebimento de 50% da remuneração, a título de auxílio-reclusão.", "Suspensão da remuneração, com direito a ressarcimento integral somente após a absolvição.", "Recebimento integral, pois o afastamento é considerado de efetivo exercício."],
+                answer: "C",
+                justification: {
+                    page: "21.1",
+                    article: "Art. 70",
+                    text: "O servidor PRESO EM FLAGRANTE, preventiva ou temporariamente ou pronunciado será considerado afastado do exercício do cargo, COM PREJUÍZO da remuneração, até a condenação ou absolvição transitada em julgado."
+                }
+            },
+            // Pergunta 15
+            {
+                question: "Feita a apuração do tempo de serviço de um funcionário para fins de aposentadoria por invalidez, verificou-se que ele possuía um total de 20 anos e 190 dias. De acordo com a regra de arredondamento prevista na Lei nº 10.261/68, seu tempo de serviço será computado como:",
+                options: ["20 anos, pois os dias restantes são descartados.", "20 anos e 190 dias, para cálculo proporcional.", "21 anos.", "20 anos e meio.", "20 anos, pois o arredondamento só ocorre para aposentadoria voluntária.", "20 anos, pois o arredondamento só se aplica se os dias restantes excederem 200."],
+                answer: "C",
+                justification: {
+                    page: "25.1",
+                    article: "Art. 77, § 3º",
+                    text: "Feita a conversão de que trata o parágrafo anterior, os dias restantes, ATÉ 182, NÃO serão computados, ARREDONDANDO-SE para 1 ANO, na aposentadoria compulsória ou por invalidez, quando excederem esse número."
+                }
+            },
+            // Pergunta 16
+            {
+                question: "Marcos, funcionário público, precisou se afastar do serviço por 3 dias devido ao falecimento de sua sogra. De acordo com a Lei nº 10.261/68, quantos dias de seu afastamento serão considerados como de efetivo exercício para todos os efeitos legais?",
+                options: ["Nenhum dia, pois falecimento de sogros não é previsto como afastamento legal.", "Apenas 1 dia.", "Até 2 dias.", "3 dias, mediante comprovação.", "Até 5 dias.", "Até 8 dias, por ser parente por afinidade."],
+                answer: "C",
+                justification: {
+                    page: "25.1",
+                    article: "Art. 78, IV",
+                    text: "falecimento dos avós, netos, sogros, do padrasto ou madrasta, ATÉ 2 DIAS;"
+                }
+            },
+            // Pergunta 17
+            {
+                question: "Um funcionário esteve em licença para tratamento de saúde por um período de 6 meses. Conforme a Lei nº 10.261/68, esse tempo de licença será contado para efeito de:",
+                options: ["Todos os efeitos legais, sem exceção.", "Aposentadoria e disponibilidade, apenas.", "Adicional por tempo de serviço e sexta-parte, apenas.", "Aposentadoria, disponibilidade e licença-prêmio.", "Todos os efeitos legais, exceto para fins de promoção por merecimento.", "Apenas para aposentadoria por invalidez e promoção por antiguidade."],
+                answer: "B",
+                justification: {
+                    page: "27.1",
+                    article: "Art. 81, II",
+                    text: "[Os tempos adiante enunciados serão contados:] PARA EFEITO DE disponibilidade e aposentadoria, o de licença para TRATAMENTO DE SAÚDE."
+                }
+            },
+            // Pergunta 18
+            {
+                question: "A Lei nº 10.261/68 elenca as hipóteses de vacância de cargo público. Assinale a alternativa que apresenta uma causa que não corresponde a uma forma de vacância de cargo, segundo o Art. 86.",
+                options: ["Aposentadoria.", "Demissão.", "Readaptação.", "Falecimento.", "Exoneração.", "Acesso."],
+                answer: "C",
+                justification: {
+                    page: "28.1",
+                    article: "Art. 86",
+                    text: "A VACÂNCIA DO CARGO DECORRERÁ DE: I - exoneração; II - demissão; III - transferência; IV - acesso; V - aposentadoria; e VI - falecimento."
+                }
+            },
+            // Pergunta 19
+            {
+                question: "Um funcionário público, ocupante de cargo efetivo, foi nomeado para um cargo em comissão de livre provimento e exoneração. A exoneração \"a critério do Governo\", conforme previsto na Lei nº 10.261/68, aplica-se a ele:",
+                options: ["Apenas no cargo efetivo, se não for estável.", "No cargo em comissão que ele passou a ocupar.", "Em ambos os cargos, efetivo e em comissão.", "Apenas no cargo efetivo, mesmo que estável, por conveniência da Administração.", "Em nenhum dos cargos, pois ele possui estabilidade no cargo de origem.", "Apenas se ele optar pela remuneração do cargo em comissão."],
+                answer: "B",
+                justification: {
+                    page: "28.1",
+                    article: "Art. 86, § 1º, 2",
+                    text: "Dar-se-á a exoneração:... 2- a critério do GOVERNO, quando se tratar de ocupante de cargo em COMISSÃO;"
+                }
+            },
+            // Pergunta 20
+            {
+                question: "Um funcionário público aposentado pelo Estado de São Paulo foi eleito Vereador em seu município. A acumulação de seus proventos de aposentadoria com o subsídio do mandato eletivo, de acordo com a Lei nº 10.261/68:",
+                options: ["É vedada, devendo ele optar por um ou por outro.", "É permitida, pois a proibição de acumular proventos não se aplica ao exercício de mandato eletivo.", "É permitida, desde que a soma não ultrapasse o teto remuneratório do Prefeito.", "É vedada, pois configura dupla remuneração pelo poder público.", "É permitida apenas se a aposentadoria não for do mesmo ente federativo (Estado).", "É vedada, salvo autorização especial do Tribunal de Contas do Estado."],
+                answer: "B",
+                justification: {
+                    page: "29.1",
+                    article: "Art. 171, § 3º",
+                    text: "A proibição de acumular proventos NÃO SE APLICA aos aposentados, quanto ao exercício de mandato eletivo, cargo em comissão ou ao contrato para prestação de serviços técnicos ou especializados."
+                }
+            },
+             // Pergunta 21
+            {
+                question: "Após processo administrativo, verificou-se que o funcionário Tiago estava acumulando cargos ilegalmente, mas foi provada sua boa-fé, pois ele acreditava que a acumulação era permitida. Ele ocupa o cargo A há 5 anos e o cargo B há 2 anos. A consequência para Tiago, segundo a Lei nº 10.261/68, será:",
+                options: [
+                    "Ser demitido de ambos os cargos e obrigado a restituir o que recebeu indevidamente.",
+                    "Ser mantido no cargo A, que exerce há mais tempo.",
+                    "Ser mantido no cargo B, por ser o de ingresso mais recente.",
+                    "Ser demitido do cargo B e suspenso por 30 dias no cargo A.",
+                    "Ser mantido no cargo de maior remuneração, a seu critério.",
+                    "Ser demitido de ambos os cargos, mas sem a obrigação de restituir valores, devido à boa-fé."
+                ],
+                answer: "B",
+                justification: {
+                    page: "30.1",
+                    article: "Art. 174, § 1º",
+                    text: "Provada a BOA-FÉ, o funcionário será mantido no cargo ou função que exercer HÁ MAIS TEMPO."
+                }
+            },
+            // Pergunta 22
+            {
+                question: "Caso um funcionário acumule cargos ilegalmente e, em processo administrativo, não seja provada sua boa-fé, ele será demitido de todos os cargos e obrigado a restituir o que recebeu indevidamente. Além disso, a Lei nº 10.261/68 impõe uma sanção adicional de:",
+                options: [
+                    "Multa correspondente a 50% de tudo o que recebeu indevidamente.",
+                    "Inabilitação para o exercício de função ou cargo público pelo prazo de 2 anos.",
+                    "Inelegibilidade por 8 anos.",
+                    "Inabilitação para o exercício de função ou cargo público pelo prazo de 5 anos.",
+                    "Proibição de contratar com o poder público pelo prazo de 10 anos.",
+                    "Inabilitação permanente para o exercício de função ou cargo público no Estado de São Paulo."
+                ],
+                answer: "D",
+                justification: {
+                    page: "31.1",
+                    article: "Art. 174, § 2º",
+                    text: "Em caso contrário [má-fé], o funcionário demitido ficará ainda INABILITADO pelo prazo de 5 ANOS, para o exercício de função ou cargo público..."
+                }
+            },
+            // Pergunta 23
+            {
+                question: "Um cidadão protocolou uma petição em uma repartição pública estadual, mas o servidor responsável se recusou a encaminhá-la, alegando que o pedido era \"improcedente\". De acordo com a Lei nº 10.261/68, a conduta do servidor e a consequência para ele são:",
+                options: [
+                    "Correta, pois a Administração não deve processar pedidos manifestamente improcedentes.",
+                    "Incorreta, e o servidor está sujeito à pena de repreensão.",
+                    "Incorreta, e a recusa em protocolar, encaminhar ou apreciar a petição acarreta responsabilidade do agente.",
+                    "Correta, desde que a recusa tenha sido comunicada por escrito ao cidadão.",
+                    "Incorreta, e a consequência é a nulidade de todos os atos subsequentes da repartição.",
+                    "Incorreta, e o servidor está sujeito à pena de suspensão por 30 dias."
+                ],
+                answer: "C",
+                justification: {
+                    page: "32.1",
+                    article: "Art. 239, § 2º",
+                    text: "Em NENHUMA hipótese, a Administração poderá recusar-se a protocolar, encaminhar ou apreciar a petição, sob pena de RESPONSABILIDADE do agente."
+                }
+            },
+            // Pergunta 24
+            {
+                question: "Um servidor público deseja pedir reconsideração de uma decisão que lhe aplicou uma penalidade. Salvo previsão legal específica em contrário, qual é o prazo que ele tem para exercer esse direito, conforme a Lei nº 10.261/68?",
+                options: ["5 dias.", "10 dias.", "15 dias.", "30 dias.", "60 dias.", "90 dias."],
+                answer: "D",
+                justification: {
+                    page: "33.1",
+                    article: "Art. 240",
+                    text: "Ao SERVIDOR é assegurado o direito de requerer ou representar, bem como, nos termos desta lei complementar, pedir reconsideração e recorrer de decisões, no prazo de 30 DIAS, SALVO previsão legal específica."
+                }
+            },
+            // Pergunta 25
+            {
+                question: "Joana, chefe de uma repartição, ordena a seu subordinado, Pedro, que altere a data de um documento para beneficiar um terceiro. Pedro, ciente da ilegalidade da ordem, se recusa a cumpri-la. De acordo com os deveres do funcionário previstos na Lei nº 10.261/68, a conduta correta de Pedro, além de não cumprir a ordem, é:",
+                options: [
+                    "Pedir transferência para outro setor.",
+                    "Cumprir a ordem e depois denunciar o fato à corregedoria.",
+                    "Representar contra a ordem manifestamente ilegal.",
+                    "Solicitar a ordem por escrito para se isentar de responsabilidade.",
+                    "Ignorar a ordem e continuar com suas tarefas normais.",
+                    "Comunicar o fato ao sindicato da categoria."
+                ],
+                answer: "C",
+                justification: {
+                    page: "33.1",
+                    article: "Art. 241, II",
+                    text: "Cumprir as ordens superiores, representando quando forem manifestamente ilegais;"
+                }
+            },
+            // Pergunta 26
+            {
+                question: "Valéria, funcionária pública, é sócia quotista, sem poderes de gerência ou administração, de uma empresa de consultoria. Essa empresa venceu uma licitação e mantém um contrato com o Governo do Estado em uma matéria que não tem qualquer relação com a finalidade da repartição onde Valéria está lotada. A situação de Valéria, à luz da Lei nº 10.261/68, é:",
+                options: [
+                    "Ilegal, pois é vedado ter parte em qualquer sociedade comercial que contrate com o Governo.",
+                    "Legal, pois a proibição de participar de sociedades comerciais só se aplica se a matéria tiver relação com a finalidade de sua repartição.",
+                    "Ilegal, pois a participação como sócia só é permitida em cooperativas ou associações de classe.",
+                    "Legal, pois a lei permite ao funcionário ser acionista, quotista ou comanditário em qualquer caso, desde que não participe da gerência.",
+                    "Ilegal, a menos que a empresa não seja subvencionada pelo Estado.",
+                    "Legal, desde que ela se licencie do cargo público durante a vigência do contrato."
+                ],
+                answer: "D",
+                justification: {
+                    page: "44.1",
+                    article: "Art. 243, VI",
+                    text: "[É proibido ao funcionário:] Comerciar ou ter parte em sociedades comerciais nas condições mencionadas no item II deste artigo, PODENDO, em qualquer caso, ser acionista, quotista ou comanditário;"
+                }
+            },
+            // Pergunta 27
+            {
+                question: "Um funcionário público, no exercício de suas funções, atua como professor orientador em uma instituição de ensino que possui convênio de estágio com o órgão estadual onde ele trabalha. A Lei nº 10.261/68 proíbe o exercício de emprego ou função em instituições que tenham relações com o Governo em matéria correlata à repartição. A situação deste funcionário é:",
+                options: [
+                    "Ilegal, configurando uma clara violação à proibição geral.",
+                    "Legal, pois a referida proibição não se aplica ao funcionário que atuar como professor orientador.",
+                    "Ilegal, a menos que ele se abstenha de atuar nos processos de seleção de estagiários daquela instituição.",
+                    "Legal, desde que ele não receba remuneração pela atividade de professor orientador.",
+                    "Ilegal, pois configura conflito de interesses, punível com demissão a bem do serviço público.",
+                    "Legal, pois a atividade de docência é sempre permitida em acumulação, sem exceções."
+                ],
+                answer: "B",
+                justification: {
+                    page: "47.1",
+                    article: "Art. 243-A",
+                    text: "O disposto no artigo 243, inciso IV, desta lei, não se aplica ao funcionário de órgão ou entidade concedente de estágio que atuar como professor orientador."
+                }
+            },
+            // Pergunta 28
+            {
+                question: "É vedado ao funcionário trabalhar sob as ordens imediatas de parentes. No entanto, a Lei nº 10.261/68 estabelece uma exceção para esta regra, que é:",
+                options: [
+                    "Em nenhuma hipótese, sendo a vedação ao nepotismo absoluta.",
+                    "Quando se tratar de função de confiança e livre escolha, não podendo exceder a 2 o número de auxiliares nessas condições.",
+                    "Quando se tratar de cargos técnicos que exijam especialização única do parente, com autorização do Governador.",
+                    "Em municípios com menos de 20.000 habitantes, onde a regra é flexibilizada.",
+                    "Quando o parente for o único servidor disponível para a função de chefia na localidade.",
+                    "Quando a subordinação for temporária, por um período máximo de 90 dias, em caso de substituição."
+                ],
+                answer: "B",
+                justification: {
+                    page: "48.1",
+                    article: "Art. 244",
+                    text: "É VEDADO ao funcionário trabalhar sob as ordens imediatas de parentes, ATÉ 2º GRAU, SALVO quando se tratar de função de confiança e livre escolha, NÃO podendo EXCEDER a 2 o número de auxiliares nessas condições."
+                }
+            },
+            // Pergunta 29
+            {
+                question: "Um funcionário, por um erro de cálculo cometido sem má-fé, causou um prejuízo de R$ 500,00 à Fazenda Estadual. Após a devida apuração, a penalidade a ser aplicada na primeira ocorrência e a consequência em caso de reincidência na mesma falta são, respectivamente:",
+                options: [
+                    "Advertência verbal e repreensão.",
+                    "Multa e suspensão.",
+                    "Repreensão e suspensão.",
+                    "Suspensão e demissão.",
+                    "Apenas a obrigação de restituir o valor, sem penalidade disciplinar na primeira vez, e repreensão na reincidência.",
+                    "Repreensão e demissão."
+                ],
+                answer: "C",
+                justification: {
+                    page: "55.1",
+                    article: "Art. 248, Parágrafo único",
+                    text: "No caso do item IV do parágrafo único do art. 245, não tendo havido má-fé, será aplicada a pena de repreensão e, na reincidência, a de suspensão."
+                }
+            },
+            // Pergunta 30
+            {
+                question: "Um funcionário causou um prejuízo à Fazenda Estadual por ter, culposamente, danificado um equipamento sob sua guarda. O valor do prejuízo foi apurado em R$ 2.000,00. O vencimento mensal do funcionário é de R$ 4.000,00. Conforme a Lei nº 10.261/68, a forma de reposição desse valor será:",
+                options: [
+                    "Descontado integralmente no mês seguinte, pois o valor é inferior ao vencimento.",
+                    "Descontado em parcelas mensais que não excedam a décima parte do valor do vencimento ou remuneração.",
+                    "Reposto de uma só vez, obrigatoriamente, por se tratar de dano a bem público.",
+                    "Descontado em parcelas mensais que não excedam 30% do valor do vencimento.",
+                    "Negociado diretamente entre o funcionário e seu chefe imediato, em até 10 parcelas.",
+                    "Dispensado da reposição, aplicando-se apenas a penalidade de repreensão."
+                ],
+                answer: "B",
+                justification: {
+                    page: "55.1",
+                    article: "Art. 248",
+                    text: "Fora dos casos incluídos no artigo anterior, a importância da INDENIZAÇÃO PODERÁ ser descontada do vencimento ou remuneração NÃO EXCEDENDO o desconto à 10ª PARTE do valor destes."
+                }
+            },
+            // Pergunta 31
+            {
+                question: "Um funcionário foi demitido administrativamente. Posteriormente, na esfera criminal, foi absolvido por falta de provas. A decisão criminal, neste caso, e seu efeito na esfera administrativa, conforme a Lei nº 10.261/68, são:",
+                options: [
+                    "A absolvição criminal por falta de provas obriga a Administração a reintegrá-lo.",
+                    "A responsabilidade administrativa é independente da criminal, e a absolvição por falta de provas não vincula a decisão administrativa.",
+                    "A Administração deverá anular a demissão e aplicar uma pena mais branda, como a suspensão.",
+                    "O processo administrativo deverá ser reaberto para produção de novas provas.",
+                    "A absolvição por falta de provas gera apenas o direito a uma indenização, mas não à reintegração.",
+                    "A demissão é automaticamente convertida em exoneração, sem direito a ressarcimento."
+                ],
+                answer: "B",
+                justification: {
+                    page: "56 e 57.1",
+                    article: "Art. 250, § 1º e § 2º",
+                    text: "§ 1º - A responsabilidade administrativa é INDEPENDENTE da civil e da criminal. § 2º - Será REINTEGRADO ao serviço público... o servidor ABSOLVIDO PELA JUSTIÇA, mediante simples comprovação do trânsito em julgado de decisão que negue a existência de sua autoria ou do fato..."
+                }
+            },
+            // Pergunta 32
+            {
+                question: "Um processo administrativo foi instaurado contra um funcionário. Ao mesmo tempo, corre um processo criminal sobre os mesmos fatos. A autoridade administrativa, por despacho motivado, decide sobrestar o processo administrativo para aguardar a decisão judicial. Durante este período de sobrestamento, o prazo prescricional da falta administrativa:",
+                options: [
+                    "Corre normalmente, pois as esferas são independentes.",
+                    "É interrompido, recomeçando do zero após o fim do sobrestamento.",
+                    "Não corre, ficando suspenso.",
+                    "Corre pela metade, como regra de ponderação.",
+                    "É suspenso, mas apenas por um prazo máximo de 180 dias, após o qual volta a correr.",
+                    "É interrompido, mas o tempo já decorrido antes do sobrestamento é aproveitado."
+                ],
+                answer: "C",
+                justification: {
+                    page: "78.1",
+                    article: "Art. 261, § 4º, a)",
+                    text: "A PRESCRIÇÃO NÃO CORRE: a) enquanto sobrestado o processo administrativo para aguardar decisão judicial, na forma do § 3º do artigo 250;"
+                }
+            },
+            // Pergunta 33
+            {
+                question: "A autoridade competente, ao aplicar uma pena de suspensão de 60 dias a um funcionário, decide, por conveniência do serviço, convertê-la em multa. O vencimento diário do funcionário é de R$ 200,00. De acordo com a Lei nº 10.261/68, o valor da multa e a condição do funcionário serão:",
+                options: [
+                    "Multa de R$ 12.000,00 (100% dos dias), e o funcionário fica afastado.",
+                    "Multa de R$ 6.000,00 (50% dos dias), e o funcionário é obrigado a permanecer em serviço.",
+                    "Multa de R$ 6.000,00 (50% dos dias), e o funcionário pode optar por permanecer em serviço ou se afastar.",
+                    "Multa de R$ 3.000,00 (25% dos dias), e o funcionário é obrigado a permanecer em serviço.",
+                    "A conversão em multa não é permitida para suspensões superiores a 30 dias.",
+                    "A lei não define a base de cálculo, que fica a critério da autoridade."
+                ],
+                answer: "B",
+                justification: {
+                    page: "62.1",
+                    article: "Art. 254, § 2º",
+                    text: "A autoridade que aplicar a pena de suspensão PODERÁ converter essa penalidade em MULTA, na base de 50% por DIA de vencimento ou remuneração, sendo o funcionário, nesse caso, OBRIGADO a permanecer em serviço."
+                }
+            },
+            // Pergunta 34
+            {
+                question: "Para fins de aplicação da pena de demissão, a Lei nº 10.261/68 considera inassiduidade a ausência ao serviço, sem causa justificável, por mais de 15 dias consecutivos ou por um determinado número de dias intercalados. Qual é este segundo critério?",
+                options: [
+                    "Mais de 20 dias, úteis ou não, durante 1 ano.",
+                    "Mais de 30 dias úteis, durante 1 ano.",
+                    "Mais de 20 dias úteis, durante 1 ano.",
+                    "30 dias, consecutivos ou não, durante o ano civil.",
+                    "Mais de 45 dias intercalados, durante 2 anos.",
+                    "Mais de 60 dias intercalados, durante 1 ano."
+                ],
+                answer: "C",
+                justification: {
+                    page: "64.1",
+                    article: "Art. 256, § 1º",
+                    text: "Considerar-se-á INASSIDUIDADE a ausência ao serviço, sem causa justificável, por MAIS de 15 DIAS consecutivos, ou por MAIS de 20 DIAS ÚTEIS intercalados, durante 1 ANO."
+                }
+            },
+            // Pergunta 35
+            {
+                question: "A pena de demissão por ineficiência no serviço possui uma condição especial para sua aplicação, funcionando como uma garantia ao servidor. De acordo com a Lei nº 10.261/68, essa pena só será aplicada quando:",
+                options: [
+                    "O funcionário tiver duas avaliações de desempenho insatisfatórias consecutivas.",
+                    "Verificada a impossibilidade de sua readaptação.",
+                    "Houver recomendação expressa de uma comissão de avaliação com membros externos.",
+                    "O funcionário se recusar a participar de cursos de capacitação oferecidos pela administração.",
+                    "O funcionário já tiver sofrido pena de suspensão por ineficiência anteriormente.",
+                    "Ficar comprovado o dolo ou a má-fé na baixa produtividade, não se aplicando em caso de culpa."
+                ],
+                answer: "B",
+                justification: {
+                    page: "65.1",
+                    article: "Art. 256, § 2º",
+                    text: "A pena de demissão por ineficiência no serviço, só será aplicada quando verificada a impossibilidade de readaptação."
+                }
+            },
+            // Pergunta 36
+            {
+                question: "Um funcionário público revelou um segredo de que tinha conhecimento em razão do cargo. A revelação foi feita de forma culposa (por negligência) e causou grande prejuízo a um particular. A penalidade aplicável a essa conduta, nos termos da Lei nº 10.261/68, é:",
+                options: [
+                    "Demissão a bem do serviço público, pois houve prejuízo a particular.",
+                    "Demissão, pois a revelação de segredo é falta grave.",
+                    "Suspensão por 90 dias, pois não houve dolo.",
+                    "Repreensão, por ser a primeira infração do tipo.",
+                    "A conduta não se enquadra na hipótese de demissão a bem do serviço público, que exige dolo e prejuízo.",
+                    "Multa, convertida da pena de suspensão."
+                ],
+                answer: "E",
+                justification: {
+                    page: "66.1",
+                    article: "Art. 257, III",
+                    text: "Será aplicada a pena de DEMISSÃO A BEM DO SERVIÇO PÚBLICO ao funcionário que:... III - Revelar segredos de que tenha conhecimento em razão do cargo, DESDE QUE o faça dolosamente E com prejuízo para o Estado OU particulares;"
+                }
+            },
+            // Pergunta 37
+            {
+                question: "Um funcionário, em serviço, envolveu-se em uma discussão com um particular e praticou ofensas físicas contra ele. Em processo administrativo, ficou comprovado que o funcionário agiu em legítima defesa, repelindo uma agressão injusta e iminente. Conforme a Lei nº 10.261/68, a consequência para o funcionário será:",
+                options: [
+                    "A aplicação da pena de demissão a bem do serviço público, pois a ofensa física em serviço é falta gravíssima.",
+                    "A aplicação da pena de suspensão, atenuada pela legítima defesa.",
+                    "A aplicação da pena de repreensão, em razão da excludente de ilicitude.",
+                    "A absolvição, pois a legítima defesa é uma excludente expressamente prevista para esta infração.",
+                    "A aplicação da pena de demissão simples, em vez de a bem do serviço público.",
+                    "A responsabilização apenas na esfera cível e criminal, com arquivamento do processo administrativo."
+                ],
+                answer: "D",
+                justification: {
+                    page: "66.1",
+                    article: "Art. 257, V",
+                    text: "Praticar, em serviço, ofensas físicas contra funcionários ou particulares, SALVO se em legítima defesa;"
+                }
+            },
+            // Pergunta 38
+            {
+                question: "Ficou provado em processo administrativo que um servidor aposentado, quando ainda estava em atividade, praticou uma falta grave para a qual a Lei nº 10.261/68 comina a pena de demissão. A penalidade a ser aplicada ao servidor inativo será:",
+                options: [
+                    "A anulação da aposentadoria.",
+                    "A cassação da aposentadoria.",
+                    "A suspensão dos proventos por 90 dias.",
+                    "A conversão da demissão em multa, a ser descontada dos proventos.",
+                    "Nenhuma penalidade, pois a aposentadoria extingue a punibilidade administrativa.",
+                    "Apenas o registro do fato em seus assentamentos, sem efeito prático."
+                ],
+                answer: "B",
+                justification: {
+                    page: "69.1",
+                    article: "Art. 259, I",
+                    text: "Será aplicada a pena de CASSAÇÃO DE APOSENTADORIA OU DISPONIBILIDADE, se ficar provado que o inativo: I- Praticou, quando em atividade, falta grave para a qual é cominada nesta lei a pena de demissão ou de demissão a bem do serviço público;"
+                }
+            },
+            // Pergunta 39
+            {
+                question: "Em um processo administrativo envolvendo dois funcionários, a apuração concluiu que a falta cometida por um deles é punível com suspensão de 45 dias, enquanto a do outro é punível com demissão. A competência para julgar ambos os infratores será:",
+                options: [
+                    "De cada autoridade competente para a respectiva sanção, em processos separados.",
+                    "Da autoridade responsável pela imposição da penalidade mais grave, que julgará ambos.",
+                    "Do Chefe de Gabinete, em todos os casos de múltiplos infratores com sanções diversas.",
+                    "Do Governador do Estado, por avocação obrigatória.",
+                    "Da autoridade responsável pela imposição da penalidade mais branda, que depois remeterá o outro caso à autoridade superior.",
+                    "Do Coordenador, que pode aplicar a suspensão para o primeiro e apenas propor a demissão para o segundo."
+                ],
+                answer: "B",
+                justification: {
+                    page: "70.1",
+                    article: "Art. 260, Parágrafo único",
+                    text: "Havendo mais de um infrator e diversidade de sanções, a competência será da autoridade responsável pela imposição da penalidade mais grave."
+                }
+            },
+            // Pergunta 40
+            {
+                question: "Uma falta administrativa, punível com demissão, foi cometida por um servidor em 10 de janeiro de 2019. Essa mesma falta também é tipificada como crime na lei penal, cujo prazo de prescrição em abstrato é de 8 anos. De acordo com a Lei nº 10.261/68, a punibilidade administrativa desta falta prescreverá em:",
+                options: [
+                    "10 de janeiro de 2024 (5 anos).",
+                    "10 de janeiro de 2021 (2 anos).",
+                    "10 de janeiro de 2027 (8 anos).",
+                    "10 de janeiro de 2029 (10 anos).",
+                    "O prazo da lei penal não se comunica com o prazo administrativo.",
+                    "O prazo será o da prescrição da pena em concreto, após a sentença criminal."
+                ],
+                answer: "C",
+                justification: {
+                    page: "75.1",
+                    article: "Art. 261, III",
+                    text: "[Extingue-se a punibilidade pela prescrição:] Da falta prevista em lei como infração penal, no prazo de prescrição em abstrato da pena criminal, SE for SUPERIOR a 5 ANOS."
+                }
+            },
+            // Pergunta 41
+            {
+                question: "A prescrição da punibilidade de uma falta administrativa começa a correr do dia em que foi cometida. O curso da prescrição é interrompido pela portaria que instaura sindicância ou processo administrativo. Se um processo administrativo for sobrestado para aguardar decisão judicial, o prazo prescricional:",
+                options: [
+                    "É interrompido, recomeçando a contagem do zero após a decisão judicial.",
+                    "Continua a correr normalmente, pois o sobrestamento não afeta a prescrição.",
+                    "Não corre, ficando suspenso durante o período de sobrestamento.",
+                    "Corre pela metade durante o sobrestamento.",
+                    "É suspenso por, no máximo, 1 ano, voltando a correr após esse período.",
+                    "Fica a critério da autoridade julgadora decidir sobre a suspensão ou interrupção."
+                ],
+                answer: "C",
+                justification: {
+                    page: "78.1",
+                    article: "Art. 261, § 4º, a)",
+                    text: "A PRESCRIÇÃO NÃO CORRE: a) enquanto sobrestado o processo administrativo para aguardar decisão judicial..."
+                }
+            },
+            // Pergunta 42
+            {
+                question: "Um processo administrativo disciplinar foi arquivado porque a autoridade julgadora reconheceu a ocorrência da prescrição da punibilidade. Conforme a Lei nº 10.261/68, além de arquivar o processo, a autoridade deverá:",
+                options: [
+                    "Anular todos os atos investigativos, como se a falta nunca tivesse ocorrido.",
+                    "Determinar o registro do fato nos assentamentos individuais do servidor.",
+                    "Aplicar uma pena de repreensão, em caráter educativo, pois a prescrição não apaga o fato.",
+                    "Instaurar, obrigatoriamente, novo processo para apurar a responsabilidade pela ocorrência da prescrição.",
+                    "Manter o processo em sigilo absoluto, sem qualquer anotação na ficha do servidor.",
+                    "Comunicar o fato ao Ministério Público para as providências cabíveis."
+                ],
+                answer: "B",
+                justification: {
+                    page: "80.1",
+                    article: "Art. 261, § 5º",
+                    text: "EXTINTA a punibilidade pela PRESCRIÇÃO, a autoridade julgadora DETERMINARÁ O REGISTRO do fato nos assentamentos individuais do servidor."
+                }
+            },
+            // Pergunta 43
+            {
+                question: "A autoridade competente determinou que um funcionário apresentasse um relatório no prazo de 5 dias. O funcionário, sem apresentar qualquer justa causa, deixou de atender à exigência no prazo fixado. A consequência imediata prevista na Lei nº 10.261/68 para essa conduta é:",
+                options: [
+                    "A instauração de processo administrativo por insubordinação.",
+                    "A aplicação automática da pena de repreensão.",
+                    "A suspensão do pagamento de seu vencimento ou remuneração até que satisfaça a exigência.",
+                    "O desconto de um dia de trabalho por dia de atraso no cumprimento da exigência.",
+                    "A anotação do fato em seu assentamento, para ser considerada na avaliação de desempenho.",
+                    "A abertura de sindicância para apurar a desídia."
+                ],
+                answer: "C",
+                justification: {
+                    page: "81.1",
+                    article: "Art. 262",
+                    text: "O funcionário que, sem justa causa, deixar de atender a qualquer exigência para cujo cumprimento seja marcado prazo certo, terá SUSPENSO o pagamento de seu vencimento ou remuneração ATÉ que satisfaça essa exigência."
+                }
+            },
+            // Pergunta 44
+            {
+                question: "Uma denúncia anônima informa sobre uma possível irregularidade em uma repartição, mas não aponta o autor nem caracteriza suficientemente a infração. A autoridade competente, ao receber a denúncia, deve iniciar uma apuração preliminar. O prazo para a conclusão desta apuração, segundo a Lei nº 10.261/68, é de:",
+                options: [
+                    "15 dias, prorrogáveis por igual período.",
+                    "30 dias.",
+                    "60 dias.",
+                    "90 dias, improrrogáveis.",
+                    "8 dias, a contar do conhecimento do fato.",
+                    "A lei não fixa prazo, ficando a critério da autoridade."
+                ],
+                answer: "B",
+                justification: {
+                    page: "82.1",
+                    article: "Art. 265, § 1º",
+                    text: "A apuração preliminar deverá ser CONCLUÍDA no prazo de 30 DIAS."
+                }
+            },
+            // Pergunta 45
+            {
+                question: "Caso a apuração preliminar não seja concluída no prazo legal de 30 dias, a autoridade responsável deverá imediatamente:",
+                options: [
+                    "Arquivar o processo por decurso de prazo, comunicando o fato ao seu superior.",
+                    "Encaminhar ao Chefe de Gabinete um relatório das diligências realizadas e definir o tempo necessário para o término dos trabalhos.",
+                    "Instaurar sindicância, mesmo sem a conclusão da apuração, para evitar a prescrição.",
+                    "Solicitar prorrogação do prazo por mais 30 dias ao seu superior hierárquico.",
+                    "Passar a responsabilidade da apuração diretamente para o Chefe de Gabinete.",
+                    "Concluir a apuração em até 5 dias improrrogáveis, sob pena de responsabilidade funcional."
+                ],
+                answer: "B",
+                justification: {
+                    page: "82.1",
+                    article: "Art. 265, § 2º",
+                    text: "NÃO CONCLUÍDA no prazo a apuração, a autoridade DEVERÁ IMEDIATAMENTE: Encaminhar ao Chefe de Gabinete relatório das diligências realizadas; e Definir o tempo necessário para o término dos trabalhos."
+                }
+            },
+            // Pergunta 46
+            {
+                question: "O Chefe de Gabinete, por despacho fundamentado, ordenou o afastamento preventivo de um servidor pelo prazo de 180 dias, por conveniência da instrução de um processo administrativo. Durante este período de afastamento, a situação remuneratória do servidor e a contagem de tempo de serviço serão:",
+                options: [
+                    "Com prejuízo de 1/3 dos vencimentos e o tempo não conta como efetivo exercício.",
+                    "Sem prejuízo de vencimentos ou vantagens, e o período computa-se como de efetivo exercício.",
+                    "Com suspensão total dos vencimentos, com direito a ressarcimento se for absolvido.",
+                    "Sem prejuízo dos vencimentos, mas com perda das vantagens, e o tempo conta para aposentadoria, mas não para outros fins.",
+                    "Com prejuízo dos vencimentos, e o período de afastamento é descontado da pena de suspensão eventualmente aplicada.",
+                    "Sem prejuízo de vencimentos, mas o período não é computado como de efetivo exercício."
+                ],
+                answer: "B",
+                justification: {
+                    page: "84 e 85.1",
+                    article: "Art. 266, I e Art. 267",
+                    text: "Art. 266, I - Afastamento preventivo do servidor... SEM PREJUÍZO de vencimentos ou vantagens... Art. 267 - O período de afastamento preventivo COMPUTA-SE como de EFETIVO EXERCÍCIO, não sendo descontado da pena de suspensão eventually aplicada."
+                }
+            },
+            // Pergunta 47
+            {
+                question: "A apuração de uma falta disciplinar que, por sua natureza, possa determinar a pena de suspensão superior a 30 dias, mas inferior a 90 dias, será feita mediante:",
+                options: [
+                    "Apuração preliminar, apenas.",
+                    "Processo administrativo sumário.",
+                    "Sindicância.",
+                    "Termo de Ajustamento de Conduta (TAC), obrigatoriamente.",
+                    "Processo administrativo.",
+                    "Averiguação sigilosa pelo superior imediato."
+                ],
+                answer: "C",
+                justification: {
+                    page: "106.1",
+                    article: "Art. 269",
+                    text: "Será instaurada SINDICÂNCIA quando a falta disciplinar, por sua natureza, possa determinar as penas de repreensão, suspensão ou multa."
+                }
+            },
+            // Pergunta 48
+            {
+                question: "A Lei nº 10.261/68 estabelece uma distinção clara entre o procedimento de sindicância e o de processo administrativo, com base na gravidade da pena em tese aplicável. Será obrigatório o processo administrativo quando a falta disciplinar, por sua natureza, possa determinar a pena de:",
+                options: [
+                    "Suspensão superior a 60 dias.",
+                    "Multa, em caso de reincidência.",
+                    "Demissão, demissão a bem do serviço público ou cassação de aposentadoria ou disponibilidade.",
+                    "Qualquer penalidade, se o funcionário for reincidente em falta grave.",
+                    "Suspensão, em qualquer caso, se houver dano ao erário.",
+                    "Repreensão, se a falta for cometida com dolo."
+                ],
+                answer: "C",
+                justification: {
+                    page: "106.1",
+                    article: "Art. 270",
+                    text: "Será OBRIGATÓRIO o PROCESSO ADMINISTRATIVO quando a falta disciplinar, por sua natureza, possa determinar as penas de demissão, de demissão a bem do serviço público e de cassação de aposentadoria ou disponibilidade."
+                }
+            },
+            // Pergunta 49
+            {
+                question: "Na sindicância, aplicam-se as regras do processo administrativo, mas com algumas modificações para garantir maior celeridade. Uma dessas modificações refere-se ao número de testemunhas que podem ser arroladas. Na sindicância, a autoridade sindicante e cada acusado poderão arrolar até:",
+                options: [
+                    "2 testemunhas.",
+                    "3 testemunhas.",
+                    "5 testemunhas.",
+                    "8 testemunhas.",
+                    "10 testemunhas.",
+                    "O mesmo número de testemunhas do processo administrativo, que é de 5."
+                ],
+                answer: "B",
+                justification: {
+                    page: "108.1",
+                    article: "Art. 273, I",
+                    text: "APLICAM-SE à sindicância as regras previstas nesta lei complementar para o processo administrativo, com as seguintes MODIFICAÇÕES: I - A autoridade sindicante e cada acusado poderão arrolar ATÉ 3 TESTEMUNHAS;"
+                }
+            },
+            // Pergunta 50
+            {
+                question: "Após receber a determinação para instaurar um processo administrativo, a autoridade competente deve expedir a portaria inaugural. A Lei nº 10.261/68 estabelece um prazo improrrogável para essa providência, contado do recebimento da determinação. Esse prazo é de:",
+                options: [
+                    "3 dias.",
+                    "5 dias.",
+                    "8 dias.",
+                    "10 dias.",
+                    "15 dias.",
+                    "24 horas."
+                ],
+                answer: "C",
+                justification: {
+                    page: "110.1",
+                    article: "Art. 277",
+                    text: "O PROCESSO ADMINISTRATIVO deverá ser instaurado por PORTARIA, no prazo IMPRORROGÁVEL de 8 DIAS do recebimento da determinação..."
+                }
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+        const questionEl = document.getElementById('question');
+        const optionsContainer = document.getElementById('options-container');
+        const progressText = document.getElementById('progress-text');
+
+        const justificationArea = document.getElementById('justification-area');
+        const justificationCard = document.getElementById('justification-card');
+        const justificationResult = document.getElementById('justification-result');
+        const justificationPage = document.getElementById('justification-page');
+        const justificationArticle = document.getElementById('justification-article');
+        const justificationText = document.getElementById('justification-text');
+
+        const prevBtn = document.getElementById('prev-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const nextBtn = document.getElementById('next-btn');
+        
+        const resultArea = document.getElementById('result-area');
+        const scoreEl = document.getElementById('score');
+        const restartBtn = document.getElementById('restart-btn');
+
+        let currentQuiz = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let quizFinished = false;
+
+        loadQuiz();
+
+        function loadQuiz() {
+            deselectOptions();
+            justificationArea.classList.add('hidden');
+            submitBtn.classList.remove('hidden');
+            nextBtn.classList.add('hidden');
+
+            if(currentQuiz < quizData.length){
+                const currentQuizData = quizData[currentQuiz];
+                progressText.innerText = `Pergunta ${currentQuiz + 1} de ${quizData.length}`;
+                questionEl.innerText = currentQuizData.question;
+                optionsContainer.innerHTML = '';
+
+                currentQuizData.options.forEach((option, index) => {
+                    const letter = String.fromCharCode(65 + index); // A, B, C...
+                    const optionElement = document.createElement('button');
+                    optionElement.classList.add('w-full', 'text-left', 'p-4', 'border', 'rounded-lg', 'option-button');
+                    optionElement.innerHTML = `<span class="font-bold mr-2">${letter})</span> ${option}`;
+                    optionElement.dataset.answer = letter;
+                    optionElement.addEventListener('click', () => selectOption(optionElement));
+                    optionsContainer.appendChild(optionElement);
+                });
+
+                updateNavButtons();
+            } else {
+                showResults();
+            }
+        }
+        
+        function showResults() {
+            document.getElementById('question-area').classList.add('hidden');
+            document.getElementById('navigation-buttons').classList.add('hidden');
+            document.getElementById('quiz-header').classList.add('hidden');
+            resultArea.classList.remove('hidden');
+            scoreEl.innerText = score;
+            quizFinished = true;
+        }
+
+        function selectOption(optionElement) {
+            if (submitBtn.classList.contains('hidden')) return; // Don't allow changing answer after submitting
+
+            deselectOptions();
+            optionElement.classList.add('selected');
+        }
+
+        function deselectOptions() {
+            const options = optionsContainer.querySelectorAll('.option-button');
+            options.forEach(opt => opt.classList.remove('selected'));
+        }
+        
+        function getSelected() {
+            const selectedOption = optionsContainer.querySelector('.option-button.selected');
+            return selectedOption ? selectedOption.dataset.answer : undefined;
+        }
+
+        function updateNavButtons() {
+            prevBtn.disabled = currentQuiz === 0;
+            if(quizFinished) {
+                nextBtn.disabled = currentQuiz === quizData.length - 1;
+            }
+        }
+        
+        submitBtn.addEventListener('click', () => {
+            const answer = getSelected();
+            
+            if (answer) {
+                const correctAnswer = quizData[currentQuiz].answer;
+                const just = quizData[currentQuiz].justification;
+
+                justificationPage.innerText = just.page;
+                justificationArticle.innerText = just.article;
+                justificationText.innerText = just.text;
+                
+                justificationCard.classList.remove('correct-answer', 'wrong-answer');
+
+                if (answer === correctAnswer) {
+                    if (userAnswers[currentQuiz] === null) {
+                       score++;
+                    }
+                    justificationResult.innerText = `Correto! A resposta é a alternativa ${correctAnswer}.`;
+                    justificationCard.classList.add('correct-answer');
+                } else {
+                    justificationResult.innerText = `Incorreto. A resposta correta é a alternativa ${correctAnswer}.`;
+                    justificationCard.classList.add('wrong-answer');
+                }
+                
+                userAnswers[currentQuiz] = answer;
+                justificationArea.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+                nextBtn.classList.remove('hidden');
+                
+                if (currentQuiz === quizData.length -1) {
+                    nextBtn.innerText = "Finalizar";
+                } else {
+                    nextBtn.innerText = "Próxima";
+                }
+            } else {
+                 // Simple feedback if no answer is selected
+                alert("Por favor, selecione uma alternativa.");
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentQuiz++;
+            if (currentQuiz < quizData.length) {
+                loadQuiz();
+            } else {
+                showResults();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentQuiz > 0) {
+                currentQuiz--;
+                loadQuiz();
+                // If user goes back to an already answered question, show the justification immediately
+                if (userAnswers[currentQuiz] !== null) {
+                    showPreviousJustification();
+                }
+            }
+        });
+
+        function showPreviousJustification() {
+            const answer = userAnswers[currentQuiz];
+            const options = optionsContainer.querySelectorAll('.option-button');
+            options.forEach(opt => {
+                if (opt.dataset.answer === answer) {
+                    opt.classList.add('selected');
+                }
+            });
+            submitBtn.click();
+        }
+
+        restartBtn.addEventListener('click', () => {
+            currentQuiz = 0;
+            score = 0;
+            userAnswers.fill(null);
+            quizFinished = false;
+            
+            resultArea.classList.add('hidden');
+            document.getElementById('question-area').classList.remove('hidden');
+            document.getElementById('navigation-buttons').classList.remove('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            
+            nextBtn.innerText = "Próxima";
+            
+            loadQuiz();
+        });
+
+    </script>
+</body>
+</html>
